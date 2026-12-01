@@ -15,3 +15,6 @@ docker
 ^compile_commands\.json$
 ^\.cache$
 ^\.vscode$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
