@@ -24,8 +24,8 @@ Suggests:
     knitr,
     rmarkdown
 Encoding: UTF-8
-URL: https://github.com/rstub/swephR/, https://rstub.github.io/swephR/, https://www.astro.com/swisseph/
-BugReports: https://github.com/rstub/swephR/issues/
+URL: https://codeberg.org/rstub/swephR/, https://rstub.codeberg.page/swephR/, https://www.astro.com/swisseph/
+BugReports: https://codeberg.org/rstub/swephR/issues/
 Additional_repositories: https://rstub.r-universe.dev
 VignetteBuilder: knitr
 LazyData: true
