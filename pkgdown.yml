@@ -1,0 +1,6 @@
+pandoc: '3.10'
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  swephR: swephR.html
+last_built: 2026-12-01T21:20Z
