@@ -1,0 +1,211 @@
+# swephR
+
+The goal of swephR is to provide an R interface to the [Swiss
+Ephemeris](https://www.astro.com/swisseph/). The Swiss Ephemeris is a
+high precision ephemeris based upon the DE431 ephemeris from NASA’s JPL.
+It covers the time range 13201 BCE to 17191 CE.
+
+## Installation
+
+You can install the released version of swephR from
+[CRAN](https://CRAN.R-project.org) with:
+
+``` r
+
+install.packages("swephR")
+```
+
+Intermediate releases can also be obtained from
+<https://rstub.r-universe.dev/>:
+
+``` r
+
+install.packages('swephR', repos = c('https://rstub.r-universe.dev', 'https://cloud.r-project.org'))
+```
+
+This package uses the semi-analytic theory by Steve Moshier. For faster
+and more accurate calculations, the compressed Swiss Ephemeris data is
+available in the `swephRdata` package. To access this data package, run
+
+``` r
+
+install.packages("swephRdata", repos = "https://rstub.r-universe.dev", type = "source")
+```
+
+The size of the `swephRdata` package is approximately 115 MB. The user
+can also use the original JPL DE431 data.
+
+## Example
+
+To compute the position of celestial body or star with SE (Swiss
+Ephemeris), you do the following steps:
+
+``` r
+
+library(swephR)
+swe_version()
+#> [1] "2.10.03"
+```
+
+For a specific date, compute the Julian day number (in below example:
+J2000.0, 1 January 2000 at 12:00 UT):
+
+``` r
+
+year <- 2000
+month <- 1
+day <- 1
+hour <- 12
+jdut <- swe_julday(year, month, day, hour, SE$GREG_CAL)
+jdut
+#> [1] 2451545
+```
+
+Compute (using Moshier ephemeris) the positions (longitude, latitude,
+distance, longitude speed and latitude speed) of a planet or other
+celestial bodies (in below example: the Sun):
+
+``` r
+
+ipl <- SE$SUN
+iflag <- SE$FLG_MOSEPH + SE$FLG_SPEED
+result <- swe_calc_ut(jdut, ipl, iflag)
+result
+#> $return
+#> [1] 260
+#> 
+#> $xx
+#> [1]  2.803689e+02  2.323265e-04  9.833276e-01  1.019432e+00 -8.922802e-07
+#> [6] -7.339410e-06
+#> 
+#> $serr
+#> [1] ""
+```
+
+or a fixed star (in below example: Sirius):
+
+``` r
+
+starname = "sirius"
+result <- swe_fixstar2_ut(starname, jdut, iflag)
+result
+#> $return
+#> [1] 260
+#> 
+#> $starname
+#> [1] "Sirius,alCMa"
+#> 
+#> $xx
+#> [1]  1.040853e+02 -3.960507e+01  5.439322e+05  4.643164e-05 -7.119376e-05
+#> [6] -4.130539e-03
+#> 
+#> $serr
+#> [1] ""
+```
+
+The current R interface is modeled after the C interface. It is
+therefore often helpful to consult the [general
+documentation](https://www.astro.com/swisseph/swisseph.htm) and
+[programmer’s
+documentation](https://www.astro.com/swisseph/swephprg.htm) for the
+Swiss Ephemeris.
+
+## Feedback
+
+All feedback (bug reports, security issues, feature requests, …) should
+be provided as [issues](https://github.com/rstub/swephR/issues).
+
+# Package index
+
+## All functions
+
+- [`SE`](https://rstub.codeberg.page/swephR/reference/SE.md) : Constants
+  used in swephR
+- [`swe_set_ephe_path()`](https://rstub.codeberg.page/swephR/reference/Section1.md)
+  [`swe_close()`](https://rstub.codeberg.page/swephR/reference/Section1.md)
+  [`swe_set_jpl_file()`](https://rstub.codeberg.page/swephR/reference/Section1.md)
+  [`swe_version()`](https://rstub.codeberg.page/swephR/reference/Section1.md)
+  [`swe_get_library_path()`](https://rstub.codeberg.page/swephR/reference/Section1.md)
+  : Section 1: The Ephemeris file related functions
+- [`swe_set_sid_mode()`](https://rstub.codeberg.page/swephR/reference/Section10.md)
+  [`swe_get_ayanamsa_name()`](https://rstub.codeberg.page/swephR/reference/Section10.md)
+  [`swe_get_ayanamsa_ex_ut()`](https://rstub.codeberg.page/swephR/reference/Section10.md)
+  [`swe_get_ayanamsa_ex()`](https://rstub.codeberg.page/swephR/reference/Section10.md)
+  : Section 10: Sidereal mode functions
+- [`swe_houses_ex()`](https://rstub.codeberg.page/swephR/reference/Section13.md)
+  [`swe_houses_armc()`](https://rstub.codeberg.page/swephR/reference/Section13.md)
+  [`swe_house_name()`](https://rstub.codeberg.page/swephR/reference/Section13.md)
+  : Section 13: House cusp, ascendant and Medium Coeli calculations
+- [`swe_house_pos()`](https://rstub.codeberg.page/swephR/reference/Section14.md)
+  [`swe_gauquelin_sector()`](https://rstub.codeberg.page/swephR/reference/Section14.md)
+  : Section 14: House position calculations
+- [`swe_sidtime()`](https://rstub.codeberg.page/swephR/reference/Section15.md)
+  : Section 15: Sidereal time
+- [`swe_day_of_week()`](https://rstub.codeberg.page/swephR/reference/Section16.md)
+  : Section 16.7: Other functions that may be useful
+- [`swe_calc_ut()`](https://rstub.codeberg.page/swephR/reference/Section2.md)
+  [`swe_calc()`](https://rstub.codeberg.page/swephR/reference/Section2.md)
+  : Section 2: Computing positions
+- [`swe_get_planet_name()`](https://rstub.codeberg.page/swephR/reference/Section3.md)
+  : Section 3: Find a planetary or asteroid name
+- [`swe_fixstar2_mag()`](https://rstub.codeberg.page/swephR/reference/Section4.md)
+  [`swe_fixstar2()`](https://rstub.codeberg.page/swephR/reference/Section4.md)
+  [`swe_fixstar2_ut()`](https://rstub.codeberg.page/swephR/reference/Section4.md)
+  : Section 4: Fixed stars functions
+- [`swe_nod_aps_ut()`](https://rstub.codeberg.page/swephR/reference/Section5.md)
+  [`swe_nod_aps()`](https://rstub.codeberg.page/swephR/reference/Section5.md)
+  [`swe_get_orbital_elements()`](https://rstub.codeberg.page/swephR/reference/Section5.md)
+  [`swe_orbit_max_min_true_distance()`](https://rstub.codeberg.page/swephR/reference/Section5.md)
+  : Section 5: Kepler elements, nodes, apsides and orbital periods
+- [`swe_sol_eclipse_when_loc()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_sol_eclipse_when_glob()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_sol_eclipse_how()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_sol_eclipse_where()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_occult_when_loc()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_occult_when_glob()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_occult_where()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_eclipse_when_loc()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_eclipse_how()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_lun_eclipse_when()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_rise_trans_true_hor()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_pheno_ut()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_pheno()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_azalt()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_azalt_rev()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_refrac()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_refrac_extended()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_heliacal_ut()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_vis_limit_mag()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_heliacal_pheno_ut()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_topo_arcus_visionis()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  [`swe_heliacal_angle()`](https://rstub.codeberg.page/swephR/reference/Section6.md)
+  : Section 6: Eclipses, Risings, Settings, Meridian Transits, Planetary
+  Phenomena
+- [`swe_julday()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_date_conversion()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_revjul()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_utc_time_zone()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_utc_to_jd()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_jdet_to_utc()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_jdut1_to_utc()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_time_equ()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_lmt_to_lat()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  [`swe_lat_to_lmt()`](https://rstub.codeberg.page/swephR/reference/Section7.md)
+  : Section 7: Date and time conversion functions
+- [`swe_deltat_ex()`](https://rstub.codeberg.page/swephR/reference/Section8.md)
+  [`swe_deltat()`](https://rstub.codeberg.page/swephR/reference/Section8.md)
+  [`swe_set_tid_acc()`](https://rstub.codeberg.page/swephR/reference/Section8.md)
+  [`swe_get_tid_acc()`](https://rstub.codeberg.page/swephR/reference/Section8.md)
+  [`swe_set_delta_t_userdef()`](https://rstub.codeberg.page/swephR/reference/Section8.md)
+  : Section 8: Delta T-related functions
+- [`swe_set_topo()`](https://rstub.codeberg.page/swephR/reference/Section9.md)
+  : Section 9: The function for calculating topocentric planet position
+- [`swephR`](https://rstub.codeberg.page/swephR/reference/swephR-package.md)
+  [`swephR-package`](https://rstub.codeberg.page/swephR/reference/swephR-package.md)
+  : swephR: High Precision Swiss Ephemeris
+
+# Articles
+
+### All vignettes
+
+- [swephR](https://rstub.codeberg.page/swephR/articles/swephR.md):

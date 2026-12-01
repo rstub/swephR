@@ -3,4 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   swephR: swephR.html
-last_built: 2026-12-01T21:20Z
+last_built: 2026-12-01T21:33Z
+urls:
+  reference: https://rstub.codeberg.page/swephR/reference
+  article: https://rstub.codeberg.page/swephR/articles
