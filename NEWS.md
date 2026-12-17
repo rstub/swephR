@@ -1,5 +1,10 @@
 # NEWS for swephR
 
+## swephR (unreleased)
+
+* New upstream version v2.10.04. This is a major change, since the used ephemeris is switched to DE441. This is also going to be the last release of version 2 of the Swiss Ephemeris.
+* Added file swe_deltat.txt
+
 ## swephR (0.3.2)
 
 * Add files seorbel.txt (fictitious bodies) and seleapsec.txt (leap seconds)
