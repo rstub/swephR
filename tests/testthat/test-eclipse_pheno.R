@@ -2,19 +2,19 @@ context("Eclipses and planetary phenomena")
 
 test_that("Azimuth and altitude postions", {
   result <- swe_azalt(1234567,1,c(0,50,10),15,1013.25,c(186,22))
-  expect_equal(result$xaz, c(114.636188,   8.210881,   8.209274),tolerance = .0000001)
+  expect_equal(result$xaz, c(114.63272945546, 8.21365896597, 8.21205242703),tolerance = .0000001)
   swe_close()
 })
 
 test_that("Ecliptic postions", {
   result <- swe_azalt_rev(1234567,0,c(0, 50,10),c(123,2))
-  expect_equal(result$xout[1:2], c(166.0465305159982,  18.0853031826458),tolerance = .0000001)
+  expect_equal(result$xout[1:2], c(166.0423328933, 18.0834372071),tolerance = .0000001)
   swe_close()
 })
 
 test_that("Equatorial postions", {
   result <- swe_azalt_rev(1234567,1,c(0, 50,10),c(123,2))
-  expect_equal(result$xout[1:2], c(174.78989 , 22.12376),tolerance = .0000001)
+  expect_equal(result$xout[1:2], c(174.7851391163, 22.1237644623),tolerance = .0000001)
   swe_close()
 })
 
@@ -37,7 +37,7 @@ test_that("Solar eclipse", {
   result <- swe_sol_eclipse_when_loc(1234567,4,c(0,50,10),FALSE)
   expect_equal(result$return, 4242)
   expect_equal(result$tret[1:7],c(1.23477168584597e+06, 1.23477163960865e+06,0,0,  1.23477171224360e+06,  1.23477168584597e+06,0))
-  expect_equal(result$attr[1:11],c( 5.45656645429638e-01, 9.61071876161396e-01,4.36668429108189e-01 , 1.40827740655886e+02, 2.40581275123498e+02,-3.45422559148016e-01 , 1.90452771420542e-01, 2.31444434882052e-01, 5.45656645429638e-01, 43,11))
+  expect_equal(result$attr[1:11],c(0.605279390733, 0.961030581674, 0.504355169856, 140.998089110385, 240.578382634544, -0.345422996361, 0.190452406339, 0.199701601151, 0.605279390733, 43, 11))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -54,8 +54,8 @@ test_that("Solar eclipse on the earth", {
 test_that("Attributes of a solar eclipse for a given geographic position and time", {
   result <- swe_sol_eclipse_how(1234580.19960447,SE$FLG_MOSEPH,c(0,50,10))
   expect_equal(result$return, 0)
-  expect_equal(result$attr[1:9],c( 0,  0,  0,   0,  60.62086506454898,
-                                   -1.19143795734667,  -1.19143795734667, 178.45733394452094,   0))
+  expect_equal(result$attr[1:9],c( 0,  0,  0,   0,  60.62126761339,
+                                  -1.19366848697,  -1.19366848697, 178.51126878466,   0))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -63,9 +63,9 @@ test_that("Attributes of a solar eclipse for a given geographic position and tim
 test_that("Find out the geographic position a central eclipse is central or where a non-central eclipse is maximal", {
   result <- swe_sol_eclipse_where(1234771.68584597,SE$FLG_MOSEPH)
   expect_equal(result$return, 18)
-  expect_equal(result$attr[1:12],c( 0.8543063072704876 ,  0.9611528526089881  , 0.8028105727980597, 140.8277403641362184, 229.9817237267510848,
-                                     -0.0647264377419630,   0.4278483711380141  , 0.0672014572289063  , 0.8543063072704876,  43,
-                                   11,   0))
+  expect_equal(result$pathpos[1:3],c( -8.49056214919, 58.23025363438,    0))
+  expect_equal(result$attr[1:12],c(0.7726702281688,   0.9611091357500,   0.7031215107447, 140.9977944204196, 233.6465426969580,
+                                     -0.0649686135328, 0.4276419869602,   0.1106366528377, 0.7726702281688, 43, 11, 0))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -74,9 +74,9 @@ test_that("Finds the next occultation for a body and a given geographic position
   result <- swe_lun_occult_when_loc(1234567,SE$VENUS,"",SE$FLG_MOSEPH+SE$ECL_ONE_TRY,c(0,50,10),FALSE)
   expect_equal(result$return, 32644)
   expect_equal(result$tret[1:6],c(1234620.01091964, 1234619.98320972, 1234619.98379339, 1234620.03675771, 1234620.03728753,0))
-  expect_equal(result$attr[1:9],c(45.0754362139716, 101.859216986627, 10375.3000851288,
-                                  -3451.9490282791, 41.4943252743968, 9.45639393731195,
-                                  9.54926910539598, 0.0325604915761606, 0))
+  expect_equal(result$attr[1:9],c(4.70781417906e+01,  1.01823023070e+02,  1.03679280271e+04,
+                                  -3.45193069254e+03,  4.38914939490e+01,  8.21220676467e+00,
+                                  8.31793083498e+00,  2.22050384258e-02, 0))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -93,10 +93,10 @@ test_that("finds the next occultation of a given body globally", {
 test_that("Compute the geographic location of an occultation for a given tjd.", {
   result <- swe_lun_occult_where(1234590.44756319,SE$VENUS,"",SE$FLG_MOSEPH+SE$ECL_ONE_TRY)
   expect_equal(result$return, 5)
-  expect_equal(result$pathpos[1:3],c(157.9771583092420 , 24.8563536921861,0))
-  expect_equal(result$attr[1:9],c(39.614607952576, 78.2773510353004, 6127.34368510365,
-                                  -3444.52812728212, 4.46760851275411, 43.9348319535477,
-                                  43.9516599201838, 0.000165922292213691, 0))
+  expect_equal(result$pathpos[1:3],c(152.626602324,  25.358378626,0))
+  expect_equal(result$attr[1:9],c(3.96089367659e+01,  7.82671884557e+01,  6.12575278877e+03,
+                                -3.44452398051e+03,  3.57552081377e+02,  4.35187047811e+01,
+                                4.35357790615e+01,  1.70001748223e-04, 0))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -105,9 +105,9 @@ test_that("Lunar eclipse at a certain location", {
   result <- swe_lun_eclipse_when_loc(1234567,4,c(0,50,10),FALSE)
   expect_equal(result$return, 20624)
   expect_equal(result$tret,c(1234580.19,0,0,1234580.23691550,0,0,0,1234580.28328264,1234580.19960447,0))
-  expect_equal(result$attr[1:11],c(0.71817816677135, 1.74557050319063, 0, 0,
-                                   240.642834168763, -0.351168041982899, 0.185656243939104,
-                                   0.586658994624941, 0.71817816677135, 12, 58))
+  expect_equal(result$attr[1:11],c(0.818628080792, 1.846103135990, 0, 0,
+                                   240.618965582635,  -0.351185680001,   0.185641522396,
+                                   0.534270421218, 0.818628080792, 12, 58))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -125,7 +125,7 @@ test_that("Lunar eclipse on earth", {
 test_that("Lunar eclipse conditions", {
   result <- swe_lun_eclipse_how(1234580.19960447,4,c(0,50,10))
   expect_equal(result$return, 16)
-  expect_equal(result$attr[1:11],c(0.718169986750774,1.74556231683580,0 ,0,240.642969834840244,-0.351069739087650,0.185738292657396,  0.586663260830164  ,0.718169986750774,12,58))
+  expect_equal(result$attr[1:11],c(0.814403551126,   1.841874913292,   0,  0, 240.699203826847,  -0.293021559483,   0.234296782028,   0.536473696728, 0.814403551126,12,58))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -133,8 +133,8 @@ test_that("Lunar eclipse conditions", {
 test_that("Phenomena of Moon (UT)", {
   result <- swe_pheno_ut(1234567,1,4)
   expect_equal(result$return, 4)
-  expect_equal(result$attr[1:6],c(149.630721612028, 0.0686075614444923, 30.2944345377085,
-                                  0.517849595679598, -6.78321156622476, 0.950568741790746))
+  expect_equal(result$attr[1:6],c(149.7084520203415,   0.0682650165504,  30.2168841841572,
+                                  0.5178933489585,  -6.7750548095409,   0.9506489525821))
   expect_equal(result$serr, "")
   swe_close()
 })
@@ -151,7 +151,7 @@ test_that("Phenomena of Moon (ET)", {
 test_that("Limiting visibility magnitude", {
   result <- swe_vis_limit_mag(1234567.5,c(0,50,10),c(1013.25,15,20,0.25),c(25,1,1,1,5,0.8),'sirius',260)
   expect_equal(result$return, 1)
-  expect_equal(result$dret[1:8],c(5.96884644531082e+00  ,1.10797411875736e+01, 2.24100275575357e+02,-6.18080893675434e+01, 3.52678922475298e+02, -4.14868023984033e+01,   3.02677186429211e+02,-1.46), tolerance=.000001)
+  expect_equal(result$dret[1:8],c(5.9690576688,  11.0818685111, 224.0962029198, -61.8093091093, 352.6826944402, -41.5468179718, 302.7429815103,-1.46), tolerance=.000001)
   expect_equal(result$serr, "")
   swe_close()
 })

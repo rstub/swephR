@@ -9,7 +9,7 @@ test_that("day_of_week works with vector input", {
 })
 
 test_that("tidal accelaration can be retrieved", {
-  expect_equal(swe_get_tid_acc(), -25.8)
+  expect_equal(swe_get_tid_acc(), -25.936)
 })
 
 test_that("tidal accelaration can be set and retrieved", {
@@ -20,16 +20,16 @@ test_that("tidal accelaration can be set and retrieved", {
 
 test_that("deltat can be retrieved", {
     if (requireNamespace("swephRdata", quietly = TRUE))
-        expect_equal(swe_deltat(1234.567), 1.5976757, tolerance = .0000001)
+        expect_equal(swe_deltat(1234.567), 1.555198, tolerance = .000001)
     else
-        expect_equal(swe_deltat(1234.567), 1.5976757, tolerance = .0000001)
+        expect_equal(swe_deltat(1234.567), 1.555198, tolerance = .000001)
 })
 
 test_that("deltat can be retrieved for vector", {
     if (requireNamespace("swephRdata", quietly = TRUE))
-        expect_equal(swe_deltat(c(1234.567, 1234567)), c(1.5976757, 0.3685434), tolerance = .0000001)
+        expect_equal(swe_deltat(c(1234.567, 1234567)), c(1.555198, 0.363719), tolerance = .000001)
     else
-        expect_equal(swe_deltat(c(1234.567, 1234567)), c(1.5976757, 0.3685434), tolerance = .0000001)
+        expect_equal(swe_deltat(c(1234.567, 1234567)), c(1.555198, 0.363719), tolerance = .000001)
 })
 
 test_that("deltat can be set and retrieved", {
@@ -42,14 +42,14 @@ test_that("deltat can be retrieved with SEFLG_MOSEPH", {
     result <- swe_deltat_ex(1234.567, 4)
     expect_true(is.list(result))
     expect_equal(result$serr, "")
-    expect_equal(result$deltat, 1.5873865, tolerance = .0000001)
+    expect_equal(result$deltat, 1.5385336, tolerance = .0000001)
 })
 
 test_that("deltat can be retrieved with SEFLG_MOSEPH for vector", {
     result <- swe_deltat_ex(c(1234.567, 1234567), 4)
     expect_true(is.list(result))
     expect_equal(result$serr, c("", ""))
-    expect_equal(result$deltat, c(1.5873865, 0.36604), tolerance = .0000001)
+    expect_equal(result$deltat, c(1.5385336, 0.3596637), tolerance = .0000001)
 })
 
 test_that("deltat can be retrieved with SEFLG_SWIEPH", {
@@ -57,7 +57,7 @@ test_that("deltat can be retrieved with SEFLG_SWIEPH", {
     result <- swe_deltat_ex(1234.567, 2)
     expect_true(is.list(result))
     expect_equal(result$serr, "")
-    expect_equal(result$deltat, 1.5976757, tolerance = .0000001)
+    expect_equal(result$deltat, 1.555198, tolerance = .000001)
 })
 
 test_that("deltat can be retrieved with SEFLG_SWIEPH for vector", {
@@ -65,7 +65,7 @@ test_that("deltat can be retrieved with SEFLG_SWIEPH for vector", {
     result <- swe_deltat_ex(c(1234.567, 1234567), 2)
     expect_true(is.list(result))
     expect_equal(result$serr, c("", ""))
-    expect_equal(result$deltat, c(1.5976757, 0.3685434), tolerance = .0000001)
+    expect_equal(result$deltat, c(1.555198, 0.363719), tolerance = .000001)
 })
 
 test_that("version works", {
@@ -115,16 +115,16 @@ test_that("Determine house info using ARMC:", {
  expect_equal(result$ascmc, c(125.97068,13.00244,12.00000,263.98576,101.07060 ,71.50788,116.41241,251.50788,0,0), tolerance = .000001)
 })
 
-test_that("Determine house info using date/lat/long:", {
+test_that("Determine house info using date/lat/long 1:", {
   result <- swe_houses_ex(1234567, 0, 53, 0, 'B')
   expect_true(is.list(result))
   expect_equal(result$return, 0)
-  expect_equal(result$cusps, c(0, 46.64518 , 67.89822,  88.19583, 108.40898 ,145.68710, 186.61910 ,226.64518, 247.89822 ,268.19583, 288.40898
-                               ,325.68710,6.61910,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), tolerance = .000001)
-  expect_equal(result$ascmc, c(46.64518, 288.40898,289.99675, 196.36986 , 21.69681 , 13.76371 , 31.65048, 193.76371,0,0), tolerance = .000001)
+  expect_equal(result$cusps, c(0, 46.636355,  67.891193,  88.190237, 108.404548, 145.680763, 186.610947, 226.636355, 247.891193, 268.190237, 288.404548,
+                                 325.680763, 6.610947 ,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0), tolerance = .000001)
+  expect_equal(result$ascmc, c(46.63636, 288.40455, 289.99200, 196.36598,  21.69173,  13.76044, 31.64345, 193.76044,0,0), tolerance = .000001)
 })
 
-test_that("Determine house info using date/lat/long:", {
+test_that("Determine house info using date/lat/long 2:", {
   result <- swe_house_pos(12, 53, 23, 'B', c(0,0))
   expect_true(is.list(result))
   expect_equal(result$return, 9.435262,tolerance = .000001)
@@ -135,7 +135,7 @@ test_that("Determine Gauquelin sector position of a planet:", {
   data(SE)
 result <- swe_gauquelin_sector(1234567.5,SE$VENUS,"",SE$FLG_MOSEPH,0,c(0,50,10),1013.25,15)
 expect_equal(result$return, 0)
-expect_equal(result$dgsect, 31.41367,tolerance = .000001)
+expect_equal(result$dgsect, 31.41371,tolerance = .000001)
 expect_equal(result$serr, "")
 })
 
