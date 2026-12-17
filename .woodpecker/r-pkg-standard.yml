@@ -22,6 +22,7 @@ variables:
     _R_CHECK_FORCE_SUGGESTS_: "false"
     _R_CHECK_CRAN_INCOMING_: "false"
     _R_CHECK_SYSTEM_CLOCK_: "false"
+    _R_CHECK_COMPILATION_FLAGS_KNOWN_: "-Wformat -Werror=format-security -Wdate-time"
 
     # CRAN OMP thread limit (https://stackoverflow.com/a/77323812)
     # Resolves issue with R CMD check for CPU time exceeding elapsed time
