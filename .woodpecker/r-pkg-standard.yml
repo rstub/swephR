@@ -47,7 +47,7 @@ variables:
             if (nchar(envvar <- Sys.getenv("VERSION_CODENAME"))) envvar
           ),
           CRAN = "https://cloud.r-project.org",
-          RSTUB = "https:://rstub.r-universe.dev"
+          RSTUB = "https://rstub.r-universe.dev"
         ),
         pak.sysreqs = TRUE,
 
