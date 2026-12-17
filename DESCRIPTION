@@ -3,24 +3,24 @@ Type: Package
 Title: High Precision Swiss Ephemeris
 Version: 0.3.2.1
 Authors@R: c(
-    person("Ralf", "Stubner", email = "ralf.stubner@gmail.com", role = c("aut", "cre")),
+    person("Ralf", "Stubner", email = "ralf.stubner@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0009-0009-1908-106X")),
     person("Victor", "Reijs", role = "aut"),
     person("Authors and copyright holder of the Swiss Ephemeris", role = c("aut", "cph")))
-Description: The Swiss Ephemeris (version 2.10.03) is a high precision ephemeris based upon the
-    DE431 ephemerides from NASA's JPL. It covers the time range 13201 BCE to
+Description: The Swiss Ephemeris (version 2.10.04) is a high precision ephemeris based upon the
+    DE441 ephemerides from NASA's JPL. It covers the time range 13201 BCE to
     17191 CE. This package uses the semi-analytic theory by Steve Moshier.
     For faster and more accurate calculations, the compressed Swiss Ephemeris
     data is available in the 'swephRdata' package. To access this data package,
     run 'install.packages("swephRdata", repos = "https://rstub.r-universe.dev",
     type = "source")'. The size of the 'swephRdata' package is approximately
-    115 MB. The user can also use the original JPL DE431 data.
+    115 MB. The user can also use the original JPL DE441 data.
 License: AGPL
 Imports: Rcpp (>= 0.12.18)
 LinkingTo: Rcpp
 RoxygenNote: 7.3.2
 Suggests:
     testthat,
-    swephRdata,
+    swephRdata (>= 0.1.0),
     knitr,
     rmarkdown
 Encoding: UTF-8
