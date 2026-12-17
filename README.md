@@ -1,6 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
+[![status-badge](https://ci.codeberg.org/api/badges/18591/status.svg)](https://ci.codeberg.org/repos/18591)
 [![R build
 status](https://github.com/rstub/swephR/workflows/R-CMD-check/badge.svg)](https://github.com/rstub/swephR/actions)
 [![Coverage
@@ -8,7 +9,8 @@ status](https://codecov.io/gh/rstub/swephR/branch/master/graph/badge.svg)](https
 [![CRAN
 status](https://www.r-pkg.org/badges/version/swephR)](https://cran.r-project.org/package=swephR)
 [![Downloads](https://cranlogs.r-pkg.org/badges/swephR?color=brightgreen)](https://www.r-pkg.org/pkg/swephR)
-[![Dependencies](https://tinyverse.netlify.com/badge/swephR)](https://cran.r-project.org/package=swephR)
+[![swephR status
+badge](https://rstub.r-universe.dev/swephR/badges/version)](https://rstub.r-universe.dev/swephR)
 
 # swephR
 
@@ -52,7 +54,7 @@ Ephemeris), you do the following steps:
 ``` r
 library(swephR)
 swe_version()
-#> [1] "2.10.03"
+#> [1] "2.10.04"
 ```
 
 For a specific date, compute the Julian day number (in below example:
