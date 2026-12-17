@@ -3,6 +3,7 @@
 ## Authors
 
 - **Ralf Stubner**. Author, maintainer.
+  [](https://orcid.org/0009-0009-1908-106X)
 
 - **Victor Reijs**. Author.
 
@@ -19,14 +20,14 @@ Toolset for Astronomy and Astrology.” *Journal of Skyscape Archaeology*,
 **6**(1), 150–154.
 [doi:10.1558/jsa.42323](https://doi.org/10.1558/jsa.42323).
 
-    @Article{,
-      title = {Swiss Ephemeris: An Accurate Ephemeris Toolset for Astronomy and Astrology},
-      author = {Victor Reijs and Ralf Stubner},
-      journal = {Journal of Skyscape Archaeology},
-      year = {2020},
-      volume = {6},
-      number = {1},
-      pages = {150--154},
-      doi = {10.1558/jsa.42323},
-      month = {Sep.},
-    }
+@Article{,\
+  title = {Swiss Ephemeris: An Accurate Ephemeris Toolset for Astronomy and Astrology},\
+  author = {Victor Reijs and Ralf Stubner},\
+  journal = {Journal of Skyscape Archaeology},\
+  year = {2020},\
+  volume = {6},\
+  number = {1},\
+  pages = {150--154},\
+  doi = {10.1558/jsa.42323},\
+  month = {Sep.},\
+}

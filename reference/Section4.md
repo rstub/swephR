@@ -89,7 +89,7 @@ swe_fixstar2("sirius",1234567,SE$FLG_TOPOCTR+SE$FLG_MOSEPH+SE$FLG_EQUATORIAL)
 #> [1] "Sirius,alCMa"
 #> 
 #> $xx
-#> [1]     64.65730    -17.80519 547924.62576      0.00000      0.00000
+#> [1]     64.65734    -17.80520 547924.62574      0.00000      0.00000
 #> [6]      0.00000
 #> 
 #> $serr
@@ -103,7 +103,7 @@ swe_fixstar2_ut("sirius",1234567,SE$FLG_TOPOCTR+SE$FLG_MOSEPH+SE$FLG_EQUATORIAL)
 #> [1] "Sirius,alCMa"
 #> 
 #> $xx
-#> [1]     64.65729    -17.80517 547924.62743      0.00000      0.00000
+#> [1]     64.65729    -17.80518 547924.62838      0.00000      0.00000
 #> [6]      0.00000
 #> 
 #> $serr

@@ -247,13 +247,13 @@ swe_jdet_to_utc(2452500,SE$GREG_CAL)
 #> [1] 13
 #> 
 #> $hour_out
-#> [1] 6
+#> [1] 11
 #> 
 #> $min_out
-#> [1] 28
+#> [1] 58
 #> 
 #> $sec_out
-#> [1] 48
+#> [1] 55.816
 #> 
 swe_jdut1_to_utc(2452500,SE$GREG_CAL)
 #> $year_out
@@ -272,17 +272,17 @@ swe_jdut1_to_utc(2452500,SE$GREG_CAL)
 #> [1] 0
 #> 
 #> $sec_out
-#> [1] 0
+#> [1] 0.2300933
 #> 
 swe_time_equ(2452500)
 #> $return
 #> [1] 0
 #> 
 #> $e
-#> [1] -0.003986561
+#> [1] -0.003387399
 #> 
 #> $serr
-#> [1] "SwissEph file 'sepl_18.se1' not found in PATH '/home/ralf/R/x86_64-pc-linux-gnu-library/4.6/swephR/ephemeris/' \nusing Moshier eph.; "
+#> [1] ""
 #> 
 swe_lmt_to_lat(2452500,0)
 #> $return
@@ -292,7 +292,7 @@ swe_lmt_to_lat(2452500,0)
 #> [1] 2452500
 #> 
 #> $serr
-#> [1] "SwissEph file 'sepl_18.se1' not found in PATH '/home/ralf/R/x86_64-pc-linux-gnu-library/4.6/swephR/ephemeris/' \nusing Moshier eph.; "
+#> [1] ""
 #> 
 swe_lat_to_lmt(2452500,0)
 #> $return
@@ -302,6 +302,6 @@ swe_lat_to_lmt(2452500,0)
 #> [1] 2452500
 #> 
 #> $serr
-#> [1] "SwissEph file 'sepl_18.se1' not found in PATH '/home/ralf/R/x86_64-pc-linux-gnu-library/4.6/swephR/ephemeris/' \nusing Moshier eph.; "
+#> [1] ""
 #> 
 ```

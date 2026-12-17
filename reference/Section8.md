@@ -96,13 +96,13 @@ that array indices start in R at 1, while in C they start at 0!
 data(SE)
 swe_deltat_ex(1234.567, SE$FLG_MOSEPH)
 #> $deltat
-#> [1] 0.23
+#> [1] 1.538534
 #> 
 #> $serr
 #> [1] ""
 #> 
 swe_deltat(1234.567)
-#> [1] 0.23
+#> [1] 1.555198
 swe_set_tid_acc(1.23)
 swe_get_tid_acc()
 #> [1] 1.23

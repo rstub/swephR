@@ -74,7 +74,7 @@ if (FALSE) swe_set_ephe_path("c:\\sweph\\ephe") # \dontrun{}
 swe_close()
 swe_set_jpl_file("de431.eph")
 swe_version()
-#> [1] "2.10.03"
+#> [1] "2.10.04"
 swe_get_library_path()
-#> [1] "/home/ralf/R/x86_64-pc-linux-gnu-library/4.6/swephR/libs/swephR.so"
+#> [1] "/woodpecker/lib/swephR/libs/swephR.so"
 ```
