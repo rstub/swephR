@@ -47,7 +47,7 @@ variables:
             if (nchar(envvar <- Sys.getenv("VERSION_CODENAME"))) envvar
           ),
           CRAN = "https://cloud.r-project.org",
-          RSTUB = "https:://rstub.r-universe.dev"
+          RSTUB = "https://rstub.r-universe.dev"
         ),
         pak.sysreqs = TRUE,
 
@@ -150,23 +150,16 @@ variables:
           pak::local_install_dev_deps()
           pak::pkg_install(".")
           pak::pkg_install("pkgdown")
-          woodpecker_tmp <- normalizePath(Sys.getenv("WOODPECKER_TMP"), winslash = "/")
-          woodpecker_pages <- file.path(woodpecker_tmp, "pages")
-          pkg <- pkgdown::as_pkgdown(".", override = list(destination = woodpecker_pages))
+          pkg <- pkgdown::as_pkgdown(".", override = list(destination = "_site"))
           pkgdown::build_site(pkg, new_process = FALSE, install = FALSE)
           END
 
   step_deploy: &deploy
     - name: deploy
-      image: alpine/git
-      depends_on: [pkgdown]
-      when:
-        - branch: "${CI_REPO_DEFAULT_BRANCH}"
-          evaluate: "DEPLOY_SSH_KEY != nil"
-          event: push
-      environment:
-        <<: *r_envvars
-        DEPLOY_SSH_KEY:
+      image: codeberg.org/xfix/plugin-codeberg-pages-deploy:1
+      settings:
+        folder: _site
+        ssh_key:
           # expects woodpecker ci ssh access
           #   - generated with `ssh-keygen -t ed25519 -f /tmp/key`
           #   - private key: store as woodpecker ci secret `deploy_ssh_key`,
@@ -174,32 +167,6 @@ variables:
           #   - public key: provide as a Deploy Key in codeberg repository
           #     settings, granting write access to repository
           from_secret: deploy_ssh_key
-      commands:
-        - <<: *site_config
-        # copy author details of last commit
-        - export GIT_USER_NAME=$$(git log -1 --pretty=format:'%an')
-        - export GIT_USER_EMAIL=$$(git log -1 --pretty=format:'%ae')
-
-        # set up ssh key, apply known hosts
-        - eval $(ssh-agent -s)
-        - echo "$${DEPLOY_SSH_KEY}" | ssh-add -
-        - mkdir -p ~/.ssh
-        - ssh-keyscan -H codeberg.org >> ~/.ssh/known_hosts
-
-        # clone repo, create new branch, copy in pages
-        - git clone --depth 1 $${CI_REPO_CLONE_SSH_URL} $${WOODPECKER_TMP}/deploy
-        - cd $${WOODPECKER_TMP}/deploy
-        - git switch --orphan pages
-        - git pull origin pages || echo "pages branch not found, creating ..."
-        - git rm --cached --ignore-unmatch -r .
-        - cp -r $${WOODPECKER_TMP}/pages/* .
-
-        # commit new pages contents & deploy
-        - git add -A
-        - git config --global user.name $${GIT_USER_NAME}
-        - git config --global user.email $${GIT_USER_EMAIL}
-        - git commit -m "deploy to pages from $${CI_COMMIT_BRANCH} @ $${CI_COMMIT_SHA:0:8}"
-        - git push origin pages
 
 steps:
   - <<: *setup
