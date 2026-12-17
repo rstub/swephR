@@ -19,3 +19,4 @@ docker
 ^docs$
 ^pkgdown$
 ^LICENSE$
+^\.woodpecker$
